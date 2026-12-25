@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Vocab Lab | Synonyms & Antonyms</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b5121b;--deep:#7d0a12;--gold:#ffc93c;--paper:#fff8e7;--ink:#4a1d12;--green:#1f7a4d}
+*{box-sizing:border-box}body{margin:0;overflow-x:hidden;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(#ffc93c22 2px,transparent 3px) 0 0/34px 34px,linear-gradient(#a50f18,#6f0810) fixed}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 50px;position:relative;z-index:1}
+h1,h2,.qword,.big{font-family:"Baloo 2","Be Vietnam Pro",sans-serif}
+.hero{position:relative;text-align:center;padding:34px 90px 24px;border:4px double var(--gold);border-radius:28px;background:linear-gradient(#d81f28,#9e0d15);color:#fff3cf}
+.hero h1{margin:4px 0;font-size:clamp(30px,6vw,52px);color:var(--gold);text-shadow:0 3px #5c050a}
+.kicker{font-weight:700}.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.stat{background:var(--paper);color:var(--deep);border-radius:99px;padding:5px 13px;font-size:13px}
+.lantern{position:absolute;top:18px;width:54px;height:62px;border-radius:50%;background:radial-gradient(#ff6a3d,#d5121e 70%);border:2px solid var(--gold);display:grid;place-items:center;font-size:24px;color:var(--gold);transform-origin:50% -18px;animation:swing 3.2s ease-in-out infinite alternate}
+.lantern:before,.lantern:after{content:"";position:absolute;width:28px;height:7px;background:var(--gold);border-radius:3px;top:-6px}.lantern:after{top:auto;bottom:-16px;width:8px;height:18px}
+.l1{left:18px}.l2{right:18px;animation-delay:-1.6s}
+.goat{font-size:44px;margin-top:10px}.goat span{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;background:#fff;color:var(--deep);padding:6px 12px;border-radius:16px 16px 16px 2px}
+button,select,input{font:inherit;color:var(--ink);background:var(--paper);border:2px solid #e8b64a;border-radius:14px;padding:10px 14px}
+button{cursor:pointer;transition:transform .25s,box-shadow .25s,background-color .35s,border-color .35s,opacity .35s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px #5c050a33}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.tab.active,.primary{background:linear-gradient(#ffe07a,#ffbd24);border-color:#fff1b8;color:var(--deep);font-weight:700}.primary:disabled{opacity:.45}
+.panel{background:var(--paper);border:3px solid var(--gold);border-radius:24px;padding:22px;box-shadow:0 16px 40px #3b000055}.hidden{display:none!important}
+h2{margin:0;color:var(--red)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;background:#ffe8ae;border-radius:99px;padding:4px 10px}.muted,small{color:#7a5142}
+.controls,.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.quizbox{max-width:760px;margin:auto}
+.progress{height:11px;background:#f3ddb0;border-radius:20px;margin:10px 0 18px}.progress span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#e2262f,#ffb300);transition:width .5s;position:relative}.progress span:after{content:"🧧";position:absolute;right:-10px;top:-9px;font-size:18px}
+.qword{font-size:clamp(23px,4.4vw,34px);font-weight:800;line-height:1.35;color:var(--red);margin:8px 0}
+.stem{background:#fff;border:1px dashed #d99a2b;border-radius:14px;padding:12px 16px;color:var(--ink)}mark{background:#ffe27a;text-decoration:underline;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.choice{text-align:left;min-height:58px;background:#fff}
+.choice:disabled:not(.correct):not(.wrong){opacity:.5}
+.choice.correct{background:#dff5e6;border-color:var(--green);color:#10593a;font-weight:700;animation:yes .7s cubic-bezier(.22,1,.36,1) both}.choice.correct:after{content:" 🌼"}
+.choice.wrong{background:#ffe3e0;border-color:#d2333d;animation:no .6s cubic-bezier(.36,.07,.19,.97) both}.choice.wrong:after{content:" 🙈"}
+.feedback{border-radius:14px;padding:14px;margin:12px 0;border:2px solid;animation:rise .45s cubic-bezier(.22,1,.36,1) both}.good{background:#e8f8ec;border-color:#7cc596}.bad{background:#fff0e6;border-color:#eea27c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.word{background:#fff;border:1px solid #efc977;border-top:5px solid var(--red);border-radius:14px;padding:14px}.word strong{font-size:18px;color:var(--red)}
+.flash{cursor:pointer}.flash-inner{display:grid}.flash-face{grid-area:1/1;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;border-radius:22px;border:4px double var(--gold);transition:opacity .4s,visibility .4s,transform .4s}
+.flash-front{background:linear-gradient(#d81f28,#9e0d15);color:#fff3cf}.big{font-size:clamp(32px,6vw,46px);font-weight:800;color:var(--gold)}
+.flash-back{background:#fff;opacity:0;visibility:hidden;transform:scale(.94)}.is-flipped .flash-front{opacity:0;visibility:hidden;transform:scale(.94)}.is-flipped .flash-back{opacity:1;visibility:visible;transform:none}
+.card-chip{font-size:12px;font-weight:700;margin-bottom:10px}.back-content{width:100%}.meaning-line{margin-bottom:12px}.meaning-label{margin-right:8px;font-size:12px}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair{display:flex;flex-direction:column;padding:12px;border-radius:14px}.syn-pair{background:#e4f6e9}.ant-pair{background:#ffe9e4}
+footer{text-align:center;color:#ffe9b0;font-size:13px;margin-top:22px}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}#petals i{position:absolute;top:-30px;font-style:normal;animation:fall linear infinite}
+.fx{position:fixed;pointer-events:none;z-index:9;font-size:22px}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes fall{to{transform:translate(70px,108vh) rotate(360deg)}}
+@keyframes yes{0%{box-shadow:0 0 0 0 #1f7a4d88}40%{transform:scale(1.035)}100%{transform:none;box-shadow:0 0 0 14px #1f7a4d00}}
+@keyframes no{15%{transform:translateX(-7px)}35%{transform:translateX(6px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}100%{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.choices,.pair-grid{grid-template-columns:1fr}.hero{padding:88px 16px 20px}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#petals{display:none}}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.units button{display:flex;flex-direction:column;font-size:13px;line-height:1.35;border-width:3px}.units b{font:800 21px "Baloo 2",sans-serif;color:var(--red)}.units .on{background:linear-gradient(#ffe07a,#ffbd24);border-color:#fff1b8}
+#topic,#flashTopic,#libTopic,#prepTopic,#grammarTopic{display:none}
+@media(max-width:600px){.units{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<div class="wrap">
+<header class="hero"><div class="lantern l1">福</div><div class="lantern l2">祿</div><div class="goat" aria-hidden="true">🐐<span>Be be! Làm đúng tui lì xì!</span></div>
+ <div class="kicker">Xuân Đinh Mùi 2027 · Tiếng Anh 11</div>
+ <h1>Synonyms &amp; Antonyms</h1>
+ <p>Phòng luyện từ vựng đồng nghĩa – trái nghĩa. Học nghĩa tiếng Việt, ghi nhớ cặp từ và luyện trắc nghiệm theo kiểu đề ôn tập.</p>
+ <div class="stats"><div class="stat">📚 3 chủ đề: Future Cities · ASEAN · Climate</div><div class="stat">🎯 2 dạng bài: Closest · Opposite</div><div class="stat">🧠 Có giải thích sau mỗi câu</div></div>
+</header>
+<nav class="units" aria-label="Chọn Unit">
+ <button data-u="city"><b>Unit 3</b>Cities of the future</button>
+ <button data-u="asean"><b>Unit 4</b>ASEAN and Viet Nam</button>
+ <button data-u="climate"><b>Unit 5</b>Global warming</button>
+ <button data-u="all"><b>Tổng ôn</b>Cả 3 Unit</button>
+</nav>
+<nav class="tabs">
+ <button class="tab active" data-tab="practice">Đồng &amp; trái nghĩa</button>
+ <button class="tab" data-tab="preposition">Giới từ</button>
+ <button class="tab" data-tab="grammar">Ngữ pháp</button>
+ <button class="tab" data-tab="flash">Thẻ ghi nhớ</button>
+ <button class="tab" data-tab="library">Kho từ vựng</button>
+</nav>
+
+<section id="practice" class="panel">
+ <div class="section-title"><h2>Luyện tập</h2><span class="pill" id="modeLabel">Closest meaning · Đồng nghĩa</span></div>
+ <div class="controls">
+  <select id="mode"><option value="syn">Closest meaning – Đồng nghĩa</option><option value="ant">Opposite meaning – Trái nghĩa</option><option value="mix">Trộn cả hai dạng</option></select>
+  <select id="topic"><option value="all">Tất cả chủ đề</option><option value="city">Future Cities</option><option value="asean">ASEAN</option><option value="climate">Climate Change</option></select>
+  <button class="secondary" id="restart">Làm lại / Trộn câu</button>
+ </div>
+ <div class="quizbox">
+  <div class="muted" id="counter">Câu 1</div><div class="progress"><span id="bar"></span></div>
+  <div class="muted" id="prompt">Choose the word or phrase CLOSEST in meaning to:</div>
+  <div class="qword" id="questionWord">monitor</div>
+  <div class="muted" id="sentence"></div>
+  <div class="choices" id="choices"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <div class="actions"><button class="primary" id="next" disabled>Câu tiếp theo →</button></div>
+  <div class="muted" style="margin-top:12px;font-size:13px" id="scoreline">Đúng: 0 / 0</div>
+ </div>
+</section>
+
+<section id="flash" class="panel hidden">
+ <div class="section-title"><h2>Thẻ ghi nhớ</h2><span class="pill" id="flashCount">1 / 1</span></div>
+ <p class="muted">Tự đoán nghĩa trước, sau đó bấm vào thẻ để lật. Dùng nút để chuyển từ.</p>
+ <div class="controls"><select id="flashTopic"><option value="all">Tất cả chủ đề</option><option value="city">Future Cities</option><option value="asean">ASEAN</option><option value="climate">Climate Change</option></select></div>
+ <div class="flash-stage">
+  <div class="flash" id="flashCard" role="button" tabindex="0" aria-label="Lật thẻ ghi nhớ">
+   <div class="flash-inner" id="flashInner">
+    <div class="flash-face flash-front"><span class="card-chip">VOCAB CARD</span><div class="big" id="flashWord">monitor</div><div class="hint">Chạm hoặc nhấn để lật thẻ</div><span class="card-mark">↻</span></div>
+    <div class="flash-face flash-back"><span class="card-chip">WORD CONNECTIONS</span><div class="back-content" id="flashHint"><div class="meaning-line"><span class="meaning-label">NGHĨA</span><strong id="flashMeaning">Nghĩa tiếng Việt</strong></div><div class="pair-grid"><div class="pair syn-pair"><span class="pair-label">✦ ĐỒNG NGHĨA</span><strong id="flashSyn">Synonym</strong></div><div class="pair ant-pair"><span class="pair-label">↔ TRÁI NGHĨA</span><strong id="flashAnt">Antonym</strong></div></div></div><span class="card-mark">✦</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="actions" style="justify-content:center;margin-top:14px"><button class="secondary" id="prevFlash">← Trước</button><button class="primary" id="flip">Lật thẻ</button><button class="secondary" id="nextFlash">Tiếp →</button></div>
+</section>
+
+<section id="library" class="panel hidden">
+ <div class="section-title"><h2>Kho từ vựng</h2><span class="pill" id="wordCount">0 từ</span></div>
+ <div class="controls"><input id="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..."><select id="libTopic"><option value="all">Tất cả chủ đề</option><option value="city">Future Cities</option><option value="asean">ASEAN</option><option value="climate">Climate Change</option></select></div>
+ <div class="grid" id="wordGrid"></div>
+</section>
+
+<section id="preposition" class="panel hidden">
+ <div class="section-title"><h2>Luyện giới từ</h2><span class="pill" id="prepPill"></span></div>
+ <p class="muted">Chọn đáp án đúng để kiểm tra cách kết hợp từ và giới từ. </p>
+ <div class="controls">
+  <select id="prepTopic"><option value="all">Tất cả chủ đề</option><option value="city">Future Cities</option><option value="asean">ASEAN</option><option value="climate">Climate Change</option></select>
+  <button class="secondary" id="prepRestart">Làm lại / Trộn câu</button>
+ </div>
+ <div class="quizbox">
+  <div class="muted" id="prepCounter">Câu 1</div><div class="progress"><span id="prepBar"></span></div>
+  <div class="qword" id="prepQuestion">Choose the correct preposition.</div>
+  <div class="choices" id="prepChoices"></div>
+  <div id="prepFeedback" class="feedback hidden"></div>
+  <div class="actions"><button class="primary" id="prepNext" disabled>Câu tiếp theo →</button></div>
+  <div class="muted" style="margin-top:12px;font-size:13px" id="prepScore">Đúng: 0 / 0</div>
+ </div>
+</section>
+
+<section id="grammar" class="panel hidden">
+ <div class="section-title"><h2>Luyện Grammar</h2><span class="pill" id="grammarPill"></span></div>
+ <p class="muted">Unit 3: động từ trạng thái. Unit 4: Gerund (V-ing). Unit 5: rút gọn mệnh đề bằng phân từ.</p>
+ <div class="controls">
+  <select id="grammarTopic"><option value="all">Tất cả dạng bài</option><option value="stative">Stative verbs</option><option value="gerund">Gerund – V-ing</option><option value="participle">Reduced clauses</option></select>
+  <button class="secondary" id="grammarRestart">Làm lại / Trộn câu</button>
+ </div>
+ <div class="quizbox">
+  <div class="muted" id="grammarCounter">Câu 1</div><div class="progress"><span id="grammarBar"></span></div>
+  <div class="qword" id="grammarQuestion">Choose the correct answer.</div>
+  <div class="choices" id="grammarChoices"></div>
+  <div id="grammarFeedback" class="feedback hidden"></div>
+  <div class="actions"><button class="primary" id="grammarNext" disabled>Câu tiếp theo →</button></div>
+  <div class="muted" style="margin-top:12px;font-size:13px" id="grammarScore">Đúng: 0 / 0</div>
+ </div>
+</section>
+
+<footer>🌸 Chúc mừng năm mới, điểm cao phơi phới! 🧧<br>Nội dung tập trung vào nhóm từ đồng nghĩa – trái nghĩa trong tài liệu ôn tập của bạn. Hãy học cả cụm từ và ngữ cảnh, không chỉ học thuộc một từ đơn lẻ.</footer>
+</div>
+<script>
+const vocab = [
+{w:"monitor",vi:"theo dõi, giám sát",syn:"track – theo dõi",ant:"ignore – phớt lờ",topic:"city"},
+{w:"sustainable",vi:"bền vững",syn:"eco-friendly – thân thiện môi trường (gần nghĩa trong ngữ cảnh)",ant:"environmentally harmful – có hại cho môi trường",topic:"city"},
+{w:"alleviate",vi:"làm dịu, giảm bớt",syn:"reduce – giảm",ant:"worsen – làm trầm trọng hơn",topic:"city"},
+{w:"integrate",vi:"kết hợp, tích hợp",syn:"combine – kết hợp",ant:"separate – tách rời",topic:"city"},
+{w:"rely on",vi:"dựa vào, phụ thuộc vào",syn:"depend on – phụ thuộc vào",ant:"be independent of – không phụ thuộc vào",topic:"city"},
+{w:"resilient",vi:"có khả năng phục hồi, chống chịu tốt",syn:"strong / adaptable – vững vàng / thích nghi",ant:"fragile – mong manh, dễ tổn thương",topic:"city"},
+{w:"accessible",vi:"có thể tiếp cận, dễ sử dụng",syn:"available – sẵn có (tùy ngữ cảnh)",ant:"difficult to use – khó sử dụng",topic:"city"},
+{w:"energy-efficient",vi:"tiết kiệm năng lượng",syn:"energy-saving – tiết kiệm năng lượng",ant:"energy-wasting – lãng phí năng lượng",topic:"city"},
+{w:"inclusive",vi:"bao trùm, không loại trừ ai",syn:"supportive – mang tính hỗ trợ (gần nghĩa)",ant:"exclusive – loại trừ, dành riêng",topic:"city"},
+{w:"annually",vi:"hằng năm",syn:"every year – mỗi năm",ant:"irregularly – không định kỳ",topic:"asean"},
+{w:"participate",vi:"tham gia",syn:"get involved – tham gia",ant:"withdraw – rút lui",topic:"asean"},
+{w:"against the law",vi:"trái pháp luật",syn:"illegal – bất hợp pháp",ant:"legal – hợp pháp",topic:"asean"},
+{w:"sights",vi:"cảnh đẹp, địa điểm tham quan",syn:"attractions – điểm tham quan",ant:"eyesore – cảnh/vật chướng mắt (đối lập theo ngữ cảnh)",topic:"asean"},
+{w:"quizzed",vi:"được hỏi, được phỏng vấn",syn:"interviewed – được phỏng vấn",ant:"not questioned – không bị hỏi",topic:"asean"},
+{w:"cooperate",vi:"hợp tác",syn:"work together – cùng làm việc",ant:"separate / oppose – tách rời / chống đối",topic:"asean"},
+{w:"graceful",vi:"duyên dáng, thanh thoát",syn:"elegant – thanh lịch",ant:"inelegant – vụng về, thiếu duyên dáng",topic:"asean"},
+{w:"famous",vi:"nổi tiếng",syn:"well-known – nổi tiếng",ant:"unknown – không nổi tiếng",topic:"asean"},
+{w:"prosperity",vi:"sự thịnh vượng",syn:"wealth – sự giàu có",ant:"poverty – sự nghèo đói",topic:"asean"},
+{w:"purity",vi:"sự trong sạch, tinh khiết",syn:"cleanness – sự sạch sẽ",ant:"impurity – sự không tinh khiết",topic:"asean"},
+{w:"consequence",vi:"hậu quả, kết quả",syn:"result – kết quả",ant:"cause – nguyên nhân",topic:"climate"},
+{w:"substance",vi:"chất, vật chất",syn:"material – vật liệu, chất liệu",ant:"—",topic:"climate"},
+{w:"balance",vi:"sự cân bằng",syn:"equilibrium – trạng thái cân bằng",ant:"imbalance – sự mất cân bằng",topic:"climate"},
+{w:"flow out",vi:"chảy/tuôn ra ngoài",syn:"pour out – tuôn ra",ant:"flow in – chảy vào",topic:"climate"},
+{w:"pick up",vi:"khởi sắc, phục hồi (kinh tế)",syn:"recover – phục hồi",ant:"slow down – chậm lại",topic:"climate"},
+{w:"run out of",vi:"dùng hết, cạn kiệt",syn:"use up – dùng hết",ant:"stock up on – tích trữ",topic:"climate"},
+{w:"let out",vi:"thả ra, để thoát ra",syn:"release – giải phóng",ant:"lock in – giữ/nhốt bên trong",topic:"climate"},
+{w:"landfill",vi:"bãi chôn lấp rác",syn:"dump site – bãi đổ rác",ant:"recycling center – trung tâm tái chế (đối lập theo ngữ cảnh)",topic:"climate"},
+{w:"disaster",vi:"thảm họa",syn:"catastrophe – tai họa lớn",ant:"triumph – thắng lợi",topic:"climate"},
+{w:"emission",vi:"sự phát thải",syn:"release / discharge – sự thải ra",ant:"absorption – sự hấp thụ",topic:"climate"}
+];
+const questions=[
+{w:"monitor",type:"syn",opts:["control","predict","track","repair"],a:2,why:"Monitor trong câu nói về theo dõi tình trạng giao thông theo thời gian thực. Track = theo dõi." ,topic:"city"},
+{w:"sustainable",type:"syn",opts:["affordable","eco-friendly","highly advanced","state-funded"],a:1,why:"Trong ngữ cảnh dự án tiết kiệm năng lượng, ít rác thải, sustainable gần nghĩa với eco-friendly.",topic:"city"},
+{w:"alleviate",type:"syn",opts:["measure","explain","increase","reduce"],a:3,why:"Alleviate = làm giảm, làm dịu. Reduce = giảm.",topic:"city"},
+{w:"integrate",type:"syn",opts:["separate","combine","upgrade","regulate"],a:1,why:"Integrate systems into one network = tích hợp các hệ thống thành một mạng lưới. Combine = kết hợp.",topic:"city"},
+{w:"rely on",type:"syn",opts:["pay for","switch to","depend on","benefit from"],a:2,why:"Rely on = depend on = dựa vào, phụ thuộc vào.",topic:"city"},
+{w:"annually",type:"syn",opts:["every day","every month","every week","every year"],a:3,why:"Annually = hằng năm = every year.",topic:"asean"},
+{w:"participate",type:"syn",opts:["Get involved","interfere with","join hands","come into"],a:0,why:"Participate = tham gia = get involved.",topic:"asean"},
+{w:"against the law",type:"syn",opts:["evil","illegal","immoral","wrong"],a:1,why:"Against the law = trái pháp luật = illegal.",topic:"asean"},
+{w:"sights",type:"syn",opts:["beauty","fame","image","value"],a:0,why:"Trong câu gốc, sights được dùng theo nghĩa cảnh đẹp/điều đẹp mắt; đáp án của đề là beauty. Lưu ý đây là cách dùng theo ngữ cảnh.",topic:"asean"},
+{w:"quizzed",type:"syn",opts:["interviewed","asked","replied","examined"],a:[0,1],why:"Those quizzed trong khảo sát = những người được hỏi/phỏng vấn. interviewed và asked đều chấp nhận được.",topic:"asean"},
+{w:"consequence",type:"syn",opts:["cause","result","prevention","accident"],a:1,why:"Consequence = kết quả/hậu quả = result.",topic:"climate"},
+{w:"substance",type:"syn",opts:["liquid","material","evidence","solution"],a:1,why:"Substance = chất/vật chất; material là đáp án gần nghĩa nhất trong các lựa chọn.",topic:"climate"},
+{w:"balance",type:"syn",opts:["difference","surplus","equilibrium","deficit"],a:2,why:"Balance = sự cân bằng = equilibrium.",topic:"climate"},
+{w:"flow out",type:"syn",opts:["seep in","pour out","dry up","absorb"],a:1,why:"Flow out = chảy/tuôn ra ngoài = pour out.",topic:"climate"},
+{w:"pick up",type:"syn",opts:["slow down","recover","collapse","maintain"],a:1,why:"Pick up trong câu nói về kinh tế khởi sắc trở lại = recover.",topic:"climate"},
+{w:"sustainable",type:"ant",opts:["practical","environmentally harmful","long-term","cost-effective"],a:1,why:"Sustainable = bền vững; environmentally harmful = gây hại môi trường, trái nghĩa trong ngữ cảnh.",topic:"city"},
+{w:"resilient",type:"ant",opts:["fragile","flexible","organized","prepared"],a:0,why:"Resilient = có khả năng chống chịu/phục hồi; fragile = mong manh, dễ tổn thương.",topic:"city"},
+{w:"accessible",type:"ant",opts:["affordable","widely available","difficult to use","locally designed"],a:2,why:"Accessible = dễ tiếp cận/dễ sử dụng; difficult to use = khó sử dụng.",topic:"city"},
+{w:"energy-efficient",type:"ant",opts:["low-cost","energy-wasting","solar-powered","high-tech"],a:1,why:"Energy-efficient = tiết kiệm năng lượng; energy-wasting = lãng phí năng lượng.",topic:"city"},
+{w:"inclusive",type:"ant",opts:["exclusive","diverse","supportive","community-based"],a:0,why:"Inclusive = bao trùm, không loại trừ; exclusive = dành riêng/loại trừ.",topic:"city"},
+{w:"cooperate",type:"ant",opts:["agreement","cooperation","separation","friendship"],a:2,why:"Cooperate = hợp tác; separation = sự chia tách.",topic:"asean"},
+{w:"graceful",type:"ant",opts:["stunning","effortless","inelegant","complex"],a:2,why:"Graceful = duyên dáng, thanh thoát; inelegant = thiếu duyên dáng/vụng về.",topic:"asean"},
+{w:"famous",type:"ant",opts:["available","popular","well-known","unknown"],a:3,why:"Famous = nổi tiếng; unknown = không được biết đến.",topic:"asean"},
+{w:"prosperity",type:"ant",opts:["poverty","inflation","insecurity","wealth"],a:0,why:"Prosperity = thịnh vượng; poverty = nghèo đói.",topic:"asean"},
+{w:"purity",type:"ant",opts:["cleanness","immorality","honesty","guiltlessness"],a:1,why:"Trong bộ lựa chọn của đề, immorality là đáp án đối lập được nhắm tới; lưu ý purity thường đối lập trực tiếp với impurity.",topic:"asean"},
+{w:"run out of",type:"ant",opts:["use up","run short of","stock up on","depend on"],a:2,why:"Ran out of = dùng hết, cạn kiệt; trái nghĩa là stock up on = tích trữ. Các lựa chọn cho thấy từ được hỏi là ran out of, không phải halt.",topic:"climate"},
+{w:"let out",type:"ant",opts:["set free","release","lock in","kick out"],a:2,why:"Let out = thả/để thoát ra; lock in = giữ/nhốt bên trong.",topic:"climate"},
+{w:"landfill",type:"ant",opts:["dump site","recycling center","waste pile","garbage heap"],a:1,why:"Landfill = bãi chôn lấp rác; recycling center = trung tâm tái chế, đối lập theo ngữ cảnh xử lý rác.",topic:"climate"},
+{w:"disaster",type:"ant",opts:["catastrophe","tragedy","triumph","crisis"],a:2,why:"Disaster = thảm họa; triumph = thắng lợi.",topic:"climate"},
+{w:"emission",type:"ant",opts:["discharge","release","absorption","pollution"],a:2,why:"Emission = sự phát thải; absorption = sự hấp thụ.",topic:"climate"}
+];
+
+const sourceStems = {"syn|monitor":"Future traffic systems will monitor road conditions in real time to prevent serious congestion.","syn|sustainable":"Many future cities are developing sustainable housing projects that use less energy and produce less waste.","syn|alleviate":"Green roofs can alleviate the heat problem in crowded urban areas during summer.","syn|integrate":"Smart cities need to integrate public transport, energy systems, and digital services into one connected network.","syn|rely on":"In the future, residents may rely on driverless buses for daily travel instead of private cars.","ant|sustainable":"Future cities need sustainable transport systems, not projects that save time today but damage the environment for years.","ant|resilient":"A resilient city can keep essential services working and recover quickly after floods or cyberattacks.","ant|accessible":"Smart city apps should be accessible to elderly residents and people with disabilities, not just skilled users.","ant|energy-efficient":"New buildings use energy-efficient cooling systems that reduce electricity use during heat waves.","ant|inclusive":"An inclusive urban plan considers migrants, people with disabilities, and low-income families, not only wealthy residents.","syn|annually":"The scholarship is renewed annually and may be stopped if the students have poor academic records or bad behaviours.","syn|participate":"Young college and university students participate in helping the poor who have suffered badly in wars or natural disasters.","syn|against the law":"In Thailand, it's against the law to litter on the pavement. If you are caught, you can be fined up to $2000 Baht.","syn|sights":"The beautiful sights in Sa Pa, Mui Ne and Ha Noi all contribute to the country's magic charm.","syn|quizzed":"Our survey also found that 75 per cent of those quizzed knew three or more of their neighbours.","ant|cooperate":"Viet Nam and Laos will closely cooperate to strengthen the solidarity of ASEAN and enhance the vital role of the group in regional security structure.","ant|graceful":"Her graceful performance of this traditional art form in the evening session was a real source of pleasure.","ant|famous":"Viet Nam is famous for World Heritage Sites like Ha Long Bay and Hoi An Ancient Town.","ant|prosperity":"The country's continued prosperity is dependent on the opportunities and achievements of all its residents.","ant|purity":"The colour white symbolises a lot of things, and one is that it represents purity and innocence.","syn|consequence":"The consequence of his reckless driving was a severe accident that left him in the hospital for weeks.","syn|substance":"The scientist carefully analyzed the unknown substance found at the crime scene to identify its chemical composition.","syn|balance":"After years of economic instability, the country finally achieved a stable balance between imports and exports.","syn|flow out":"Toxic chemicals began to flow out of the damaged container, contaminating the surrounding soil and water.","syn|pick up":"The economy began to pick up after the government implemented several new fiscal policies to stimulate growth.","ant|run out of":"The factory had to halt production because it ran out of raw materials.","ant|let out":"The security guard accidentally let out the prisoner through the back door.","ant|landfill":"Millions of tons of plastic waste end up in landfill sites every year, causing severe environmental damage.","ant|disaster":"The earthquake was a natural disaster that destroyed thousands of homes and claimed many lives.","ant|emission":"Strict regulations have been introduced to reduce carbon emissions from industrial factories."};
+questions.forEach(q=>{q.stem=sourceStems[q.type+"|"+q.w]||"";});
+
+
+const prepQuestions = [
+{topic:"city",q:"Many visitors were impressed ______ the exhibition because it felt realistic and interactive downtown today.",opts:["by","to","for","on"],a:0,why:"be impressed by = ấn tượng bởi"},
+{topic:"city",q:"Every sensor should be connected ______ a secure network before collecting personal data in real time.",opts:["for","by","to","at"],a:2,why:"be connected to = được kết nối với"},
+{topic:"city",q:"Chatlines have proved very popular ______ young people.",opts:["with","for","at","by"],a:0,why:"popular with somebody = phổ biến/được yêu thích bởi ai"},
+{topic:"city",q:"More public bikes were made available ______ commuters after the bridge repair finished on Monday.",opts:["with","for","to","by"],a:2,why:"available to somebody = có sẵn cho ai sử dụng"},
+{topic:"city",q:"The money will be used to provide the school ______ new computer equipment.",opts:["with","for","at","by"],a:0,why:"provide somebody with something = cung cấp cho ai thứ gì"},
+{topic:"city",q:"Experts warned teenagers ______ sharing passwords through unsafe city-service apps during online payments at stations.",opts:["about","from","with","against"],a:[3,0],why:"warn somebody against V-ing (khuyên đừng làm) là đáp án theo cấu trúc bài học; warn somebody about V-ing cũng đúng ngữ pháp."},
+{topic:"city",q:"New technologies have only had a small impact ______ the overall level of employment.",opts:["with","by","on","at"],a:2,why:"have an impact on = có tác động đến"},
+{topic:"city",q:"Local authorities have to cope ______ the problems of homelessness.",opts:["with","by","on","at"],a:0,why:"cope with = đối phó/xử lý"},
+{topic:"city",q:"City officials are considering building a path to give the public access ______ the ruins.",opts:["with","by","to","at"],a:2,why:"access to = quyền/khả năng tiếp cận"},
+{topic:"city",q:"I'll drop you ______ on my way home.",opts:["with","by","off","at"],a:2,why:"drop somebody off = chở/đưa ai đến và thả xuống"},
+{topic:"asean",q:"Her research is closely related ______ regional environmental issues faced by the Mekong region.",opts:["about","to","with","in"],a:1,why:"be related to = có liên quan đến"},
+{topic:"asean",q:"She succeeded ______ inspiring young people to take part in cultural preservation projects.",opts:["on","at","in","by"],a:2,why:"succeed in + V-ing = thành công trong việc gì"},
+{topic:"asean",q:"Local authorities are working hard to prepare ______ the regional climate conference.",opts:["for","on","to","with"],a:0,why:"prepare for = chuẩn bị cho"},
+{topic:"asean",q:"After joining the project, I was able ______ improve my teamwork skills.",opts:["for","with","to","in order"],a:2,why:"be able to + động từ nguyên mẫu = có thể làm gì"},
+{topic:"asean",q:"The island's economy depends ______ tourism.",opts:["on","at","in","by"],a:0,why:"depend on = phụ thuộc vào"},
+{topic:"asean",q:"I wasn't keen ______ going there on my own.",opts:["on","at","in","by"],a:0,why:"be keen on + V-ing = thích/hứng thú với việc gì"},
+{topic:"asean",q:"The doctor is pleased the actor is raising awareness ______ tinnitus.",opts:["about","of","with","in"],a:[0,1],why:"Cả awareness about và awareness of đều được dùng với nghĩa nhận thức về. Vì đề có hai lựa chọn hợp lý, website chấp nhận cả A và B."},
+{topic:"asean",q:"The market has an amazing variety ______ fresh fish.",opts:["for","with","of","in order"],a:2,why:"a variety of = nhiều loại"},
+{topic:"asean",q:"I've agreed to help with arrangements ______ the party.",opts:["for","on","to","with"],a:0,why:"arrangements for = sự chuẩn bị/sắp xếp cho"},
+{topic:"asean",q:"The food was nothing to get excited ______.",opts:["about","to","with","in"],a:0,why:"get excited about = hào hứng về"},
+{topic:"climate",q:"I run out ______ money before the end of the month.",opts:["of","on","at","in"],a:0,why:"run out of = cạn kiệt/hết"},
+{topic:"climate",q:"Lack of sleep may lead ______ poor performance at school.",opts:["of","to","at","in"],a:1,why:"lead to = dẫn đến"},
+{topic:"climate",q:"Some students suffer ______ lack of motivation.",opts:["of","to","from","in"],a:2,why:"suffer from = chịu đựng/mắc phải"},
+{topic:"climate",q:"Watching TV all day is bad ______ your eyes.",opts:["of","to","for","in"],a:2,why:"be bad for = có hại cho"},
+{topic:"climate",q:"They are worried ______ the bad weather.",opts:["of","to","for","about"],a:3,why:"be worried about = lo lắng về"},
+{topic:"climate",q:"______ short, we need to work harder to achieve our goals.",opts:["of","to","for","in"],a:3,why:"in short = nói ngắn gọn/tóm lại"},
+{topic:"climate",q:"Air pollution is linked ______ respiratory diseases.",opts:["of","to","for","in"],a:1,why:"be linked to = có liên quan đến"},
+{topic:"climate",q:"She was flooded ______ questions after her speech.",opts:["of","to","for","with"],a:3,why:"be flooded with = tràn ngập/nhận rất nhiều"},
+{topic:"climate",q:"She let ______ a scream when she saw the snake.",opts:["out","to","for","with"],a:0,why:"let out a scream = bật lên tiếng hét"},
+{topic:"climate",q:"Many volunteers contributed ______ the community project.",opts:["out","to","for","with"],a:1,why:"contribute to = đóng góp cho"}
+];
+
+const grammarQuestions = [
+/* Stative verbs: questions 1–15 */
+{topic:"stative",q:"Many residents ______ that smart cameras should follow clear rules about personal data.",opts:["are believing","believes","believe","believed"],a:2,why:"Believe thường là động từ chỉ trạng thái, không dùng ở tiếp diễn trong nghĩa này."},
+{topic:"stative",q:"I ______ about moving closer to the metro station next year, so I am comparing rents.",opts:["think","am thinking","thought","am believed"],a:1,why:"Think mang nghĩa đang cân nhắc/suy nghĩ → dùng hiện tại tiếp diễn."},
+{topic:"stative",q:"I ______ this transport plan is safer than the old one for pedestrians.",opts:["am thinking","have been thinking","think of","think"],a:3,why:"Think mang nghĩa cho rằng/ý kiến → động từ trạng thái, dùng think."},
+{topic:"stative",q:"The mayor currently ______ three electric vehicles for official trips around the city.",opts:["owns","is owning","own","has been owning"],a:0,why:"Own (sở hữu) là động từ trạng thái, không dùng tiếp diễn."},
+{topic:"stative",q:"The mayor ______ a meeting with transport experts at the moment, so she cannot answer calls.",opts:["has","belongs","is having","owns"],a:2,why:"Have mang nghĩa tổ chức/tham dự một cuộc họp (hoạt động) → is having."},
+{topic:"stative",q:"I now ______ why residents dislike cameras near their apartment doors.",opts:["am seeing","see","was seeing","have been seeing"],a:1,why:"See mang nghĩa hiểu/nhận ra → động từ trạng thái."},
+{topic:"stative",q:"I ______ a doctor right now, so I cannot reply to your message.",opts:["am seeing","see","am seen","have seen"],a:0,why:"See mang nghĩa gặp/gặp mặt ai → hoạt động đang diễn ra, dùng am seeing."},
+{topic:"stative",q:"The underground station ______ cleaner after workers installed new air filters.",opts:["is smelling","smells at","is smelled","smells"],a:3,why:"Smell mang nghĩa có mùi như thế nào → động từ chỉ trạng thái."},
+{topic:"stative",q:"The engineer ______ the water carefully to check whether it is polluted.",opts:["smells","is smelling","is smelled","smells like"],a:1,why:"Smell mang nghĩa chủ động ngửi/kiểm tra mùi → hành động đang diễn ra."},
+{topic:"stative",q:"The soup from the robot café ______ too salty for most customers today.",opts:["tastes","is tasting","is tasted","tastes at"],a:0,why:"Taste mang nghĩa có vị → động từ trạng thái."},
+{topic:"stative",q:"The chef ______ the soup now before serving it to visitors at the exhibition.",opts:["tastes","tastes like","is tasting","is tasted"],a:2,why:"Taste mang nghĩa nếm thử (hành động) → hiện tại tiếp diễn."},
+{topic:"stative",q:"The fabric on these smart bus seats ______ rough, so passengers may complain.",opts:["is feeling","is felt","feels at","feels"],a:3,why:"Feel mang nghĩa có cảm giác/bề mặt như thế nào → động từ trạng thái."},
+{topic:"stative",q:"The designer ______ the fabric now to choose a softer material for the seats.",opts:["is feeling","feels","is felt","feels like"],a:0,why:"Feel mang nghĩa sờ/chạm để kiểm tra → hành động đang diễn ra."},
+{topic:"stative",q:"The new housing plan ______ practical on paper, but residents still doubt its cost.",opts:["sounds","tastes","looks","smells"],a:[2,0],why:"looks practical on paper và sounds practical on paper đều tự nhiên: look/sound ở đây là động từ trạng thái."},
+{topic:"stative",q:"The engineer ______ at the traffic map to find the cause of the delay.",opts:["looks","is looking","is looked","looked like"],a:1,why:"Look at = nhìn vào (hành động có chủ ý) → is looking."},
+/* Gerund: questions 1–15 */
+{topic:"gerund",q:"It was his own fault, but I couldn't help ______ sorry for him.",opts:["feeling","to feel","having felt","to have felt"],a:0,why:"can't/couldn't help + V-ing."},
+{topic:"gerund",q:"The medical authorities warned everyone not to drink the water without ______ it.",opts:["being boiled","boiling","having boiled","having to boil"],a:[1,2],why:"Without + V-ing. boiling là đáp án chuẩn; having boiled (nhấn mạnh đun xong) cũng đúng ngữ pháp."},
+{topic:"gerund",q:"Most people talk too much and don't realize how important ______ is.",opts:["to be listening","to be listened","have listened","listening"],a:3,why:"Listening đóng vai trò danh từ làm chủ ngữ/bổ ngữ trong câu."},
+{topic:"gerund",q:"If you've finished ______ the dictionary, I'd like to borrow it.",opts:["to have used","to use","using","having used"],a:2,why:"Finish + V-ing."},
+{topic:"gerund",q:"Would you mind ______?",opts:["that I am reading aloud","explaining it once again, please","what causes you a lot of trouble","to bring the books back by tomorrow"],a:1,why:"Would you mind + V-ing?"},
+{topic:"gerund",q:"On the whole, I enjoy ______ our local club, but I think there are far too many rules and regulations to feel completely at ease.",opts:["attending","attend","to attend","being attended"],a:0,why:"Enjoy + V-ing."},
+{topic:"gerund",q:"I deeply regret ______ to her so severely yesterday. She was badly hurt.",opts:["to be speaking","to speak","speaking","being spoken"],a:2,why:"Regret + V-ing diễn tả hối tiếc về việc đã làm."},
+{topic:"gerund",q:"Smokers generally do know that smoking is extremely harmful, but it's just that they can't help ______ it.",opts:["doing","to do","do","having done"],a:0,why:"Can't help + V-ing."},
+{topic:"gerund",q:"She thanked me for ______ her a lot when she was in trouble.",opts:["helped","helping","to help","help"],a:1,why:"Thank somebody for + V-ing."},
+{topic:"gerund",q:"I think ______ outside in the open air is much more enjoyable than ______ exercise in some stuffy gyms.",opts:["to walk – done","walking – doing","walk – to be doing","having walked – do"],a:1,why:"Walking làm chủ ngữ; enjoy/compare an activity với doing exercise → V-ing."},
+{topic:"gerund",q:"She is looking forward to ______ you again.",opts:["meet","meeting","met","be met"],a:1,why:"Look forward to + V-ing; to ở đây là giới từ."},
+{topic:"gerund",q:"You can't prevent him from ______ alcohol.",opts:["drink","to drink","drinking","drank"],a:2,why:"Prevent somebody from + V-ing."},
+{topic:"gerund",q:"In spite of ______ extremely tired, I went to school.",opts:["to be","be","being","am"],a:2,why:"In spite of là cụm giới từ, theo sau là V-ing."},
+{topic:"gerund",q:"He got good marks at his exams because he spent almost all his time ______ his lessons.",opts:["revise","revising","to revise","to be revised"],a:1,why:"Spend time + V-ing."},
+{topic:"gerund",q:"It's no good ______ to him, he never answers letters.",opts:["write","being written","writing","to write"],a:2,why:"It's no good + V-ing."},
+/* Reduced clauses / participles: questions 1–15 */
+{topic:"participle",q:"______ late for school, Tom ran all the way to the bus stop.",opts:["Being","Been","Having been","To be"],a:0,why:"Being late là mệnh đề phân từ chủ động diễn tả trạng thái/lý do."},
+{topic:"participle",q:"______ by heavy rain, the football match was cancelled.",opts:["Delaying","Delayed","Delay","Having delay"],a:1,why:"Trận đấu bị hoãn → nghĩa bị động, dùng V3/ed."},
+{topic:"participle",q:"______ tired after working all day, she went to bed early.",opts:["Feeling","Felt","Feel","To feel"],a:0,why:"Chủ ngữ she tự cảm thấy mệt → V-ing."},
+{topic:"participle",q:"______ by modern technology, farmers can increase crop production.",opts:["Supporting","Supported","Support","To support"],a:1,why:"Nông dân được hỗ trợ → nghĩa bị động, dùng V3/ed."},
+{topic:"participle",q:"______ along the river, we collected plastic bottles.",opts:["Walked","Walking","Being walked","To walk"],a:1,why:"We tự đi bộ → chủ động, dùng V-ing."},
+{topic:"participle",q:"______ into the atmosphere, greenhouse gases trap heat.",opts:["Releasing","Released","Release","To release"],a:1,why:"Khí nhà kính được thải vào khí quyển → bị động, dùng V3/ed."},
+{topic:"participle",q:"______ enough sunlight, plants cannot grow well.",opts:["Not receiving","Not received","Receiving not","Received not"],a:0,why:"Plants không nhận đủ ánh sáng → chủ động, phủ định đặt trước V-ing."},
+{topic:"participle",q:"If fossil fuels are burnt, they release carbon dioxide. Choose the correct reduced form.",opts:["Burning fossil fuels, they release carbon dioxide.","Burnt fossil fuels, they release carbon dioxide.","Burnt, fossil fuels release carbon dioxide.","Being burnt, fossil fuels releasing carbon dioxide."],a:2,why:"Fossil fuels bị đốt → dùng phân từ bị động Burnt; chủ ngữ chính vẫn là fossil fuels."},
+{topic:"participle",q:"______ hard for months, the team finally won the championship.",opts:["Training","Trained","Having trained","Being trained"],a:2,why:"Việc luyện tập hoàn tất trước khi đội chiến thắng → Having + V3."},
+{topic:"participle",q:"Because the building was damaged by the earthquake, it was closed. Choose the correct reduced form.",opts:["Damaging by the earthquake, the building was closed.","Damaged by the earthquake, the building was closed.","Damage by the earthquake, the building was closed.","Being damage by the earthquake, the building was closed."],a:1,why:"Tòa nhà bị hư hại → rút gọn mệnh đề bị động bằng V3/ed."},
+{topic:"participle",q:"______ carefully, the instructions are easy to understand.",opts:["Reading","Read","To read","Having read"],a:1,why:"Instructions được đọc → nghĩa bị động, dùng Read carefully."},
+{topic:"participle",q:"______ by her classmates, Anna became more confident in speaking English.",opts:["Encouraging","Encouraged","Encourage","Having encouraged"],a:1,why:"Anna được bạn cùng lớp động viên → bị động, dùng V3/ed."},
+{topic:"participle",q:"______ regularly, exercise helps people improve both their physical and mental health.",opts:["Doing","Done","Having done","To do"],a:1,why:"Exercise được thực hiện đều đặn → bị động, dùng Done."},
+{topic:"participle",q:"______ to reduce pollution, many cities have encouraged people to use public transport.",opts:["Trying","Tried","Having tried","To try"],a:0,why:"Chủ ngữ many cities chính là bên đang cố giảm ô nhiễm → phân từ chủ động Trying. “To try to reduce” không tự nhiên."},
+{topic:"participle",q:"Because she was encouraged by her teacher, Linda became more confident in speaking English. Choose the correct reduced form.",opts:["Encouraging by her teacher, Linda became more confident in speaking English.","Encouraged by her teacher, Linda became more confident in speaking English.","Encouraging her teacher, Linda became more confident in speaking English.","Having encouraged by her teacher, Linda became more confident in speaking English."],a:1,why:"Linda được giáo viên động viên → mệnh đề bị động rút gọn bằng Encouraged."}
+];
+
+function mountStudyQuiz(prefix, data, topicLabels) {
+ let list=[], pos=0, right=0, done=0, active=null;
+ const el=id=>document.getElementById(prefix+id);
+ const mix=shuffle;
+ function begin(){const t=el("Topic").value;list=mix(data.filter(x=>t==="all"||x.topic===t));pos=0;right=0;done=0;draw();}
+ function draw(){
+  if(!list.length){el("Question").textContent="Không có câu hỏi";el("Choices").innerHTML="";return;}
+  if(pos>=list.length){el("Counter").textContent="Hoàn thành";el("Question").textContent=`Kết quả: ${right}/${list.length}`;el("Choices").innerHTML="";el("Feedback").classList.add("hidden");el("Next").disabled=true;el("Bar").style.width="100%";return;}
+  active=list[pos];el("Counter").textContent=`Câu ${pos+1} / ${list.length}`;el("Bar").style.width=(pos/list.length*100)+"%";
+  el("Question").textContent=active.q;el("Choices").innerHTML="";el("Feedback").classList.add("hidden");el("Next").disabled=true;
+  active.opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(65+i)+". "+opt;b.onclick=()=>answer(i,b);el("Choices").appendChild(b);});
+  el("Score").textContent=`Đúng: ${right} / ${done}`;
+ }
+ function answer(i,btn){
+  if(!el("Next").disabled)return;
+  done++;const accepted=Array.isArray(active.a)?active.a:[active.a];const ok=accepted.includes(i);if(ok)right++;
+  [...el("Choices").children].forEach((b,j)=>{b.disabled=true;if(accepted.includes(j))b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+  fx(btn,ok);ok?playCorrect():playWrong();
+  const f=el("Feedback");f.className="feedback "+(ok?"good":"bad");
+  const answerText=accepted.map(j=>String.fromCharCode(65+j)+". "+active.opts[j]).join(" / ");
+  f.innerHTML=`<strong>${say(ok)}</strong><br>Đáp án được chấp nhận: <b>${escapeHTML(answerText)}</b><br><span class="muted">${escapeHTML(active.why)}</span>`;
+  el("Next").disabled=false;el("Score").textContent=`Đúng: ${right} / ${done}`;
+ }
+ el("Next").onclick=()=>{pos++;draw();};
+ el("Restart").onclick=begin;el("Topic").onchange=begin;
+ begin();
+}
+
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function say(ok){const a=ok?["🧧 Đỉnh nóc! Lì xì một điểm!","🌼 Chuẩn như bánh chưng vuông!","🎆 Đúng rồi, lộc về đầy nhà!","🐐 Be be! Giỏi quá trời!"]:["🙈 Trượt vỏ hạt dưa rồi! Xem giải thích nhé.","🍉 Dưa này chưa đỏ, câu sau gỡ lại!","🐐 Be be… gần đúng thôi, đừng buồn!"];return a[Math.random()*a.length|0]}
+function fx(btn,ok){if(calm||!btn||!btn.animate)return;const r=btn.getBoundingClientRect(),list=ok?["🧧","🌼","✨","🪙","🌸"]:["💧"];for(let i=0;i<(ok?16:4);i++){const e=document.createElement("span");e.className="fx";e.textContent=list[i%list.length];e.style.left=r.left+r.width/2+"px";e.style.top=r.top+r.height/2+"px";document.body.appendChild(e);const x=(Math.random()-.5)*(ok?300:90),y=ok?-60-Math.random()*130:30+Math.random()*30;e.animate([{transform:"translate(0,0) scale(.4)",opacity:1},{transform:`translate(${x}px,${y}px) scale(1.1)`,opacity:1,offset:.55},{transform:`translate(${x*1.2}px,${y+90}px) rotate(${x}deg)`,opacity:0}],{duration:900+Math.random()*300,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>e.remove()}}
+for(let i=0;i<14;i++){const p=document.createElement("i");p.textContent=i%2?"🌸":"🌼";p.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*12}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;document.getElementById("petals").appendChild(p)}
+let pool=[],idx=0,correct=0,answered=0,current=null;
+const $=id=>document.getElementById(id);
+function escapeHTML(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){let m=$("mode").value,t=$("topic").value;pool=shuffle(questions.filter(q=>(m==="mix"||q.type===m)&&(t==="all"||q.topic===t)));idx=0;correct=0;answered=0;renderQ()}
+function renderQ(){if(!pool.length){$("questionWord").textContent="Chưa có câu hỏi";$("choices").innerHTML="";return}
+ if(idx>=pool.length){$("prompt").textContent="Hoàn thành lượt luyện tập";$("questionWord").textContent=`${correct}/${pool.length}`;$("sentence").textContent="Bạn có thể bấm “Làm lại / Trộn câu” để luyện thêm."; $("choices").innerHTML="";$("feedback").classList.add("hidden");$("next").disabled=true;$("counter").textContent="Kết thúc";$("bar").style.width="100%";return}
+ current=pool[idx];$("counter").textContent=`Câu ${idx+1} / ${pool.length}`;$("bar").style.width=(idx/pool.length*100)+"%";
+ const type=$("mode").value==="mix"?current.type:$("mode").value;
+ $("prompt").textContent= current.type==="syn"?"Choose the word or phrase CLOSEST in meaning to:":"Choose the word or phrase OPPOSITE in meaning to:";
+ $("modeLabel").textContent=current.type==="syn"?"Closest meaning · Đồng nghĩa":"Opposite meaning · Trái nghĩa";
+ $("questionWord").textContent=current.w;
+ $("sentence").innerHTML=`<div class="stem"><b>Câu gốc trong đề</b><br>${escapeHTML(current.stem).replace(new RegExp(current.w==="run out of"?"ran out of":current.w,"i"),"<mark>$&</mark>")}</div>`;
+ $("choices").innerHTML="";$("feedback").classList.add("hidden");$("next").disabled=true;
+ current.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>choose(i,b);$("choices").appendChild(b)});
+ $("scoreline").textContent=`Đúng: ${correct} / ${answered}`;
+}
+let audioCtx=null;
+function playTone(freq,when,duration,volume=0.045,wave="sine"){
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,audioCtx.currentTime+when);gain.gain.setValueAtTime(0.0001,audioCtx.currentTime+when);gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+when+.018);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+when);osc.stop(audioCtx.currentTime+when+duration+.025);}catch(e){}
+}
+function playCorrect(){playTone(784,0,.16,.045);playTone(1046,.12,.22,.04);playTone(1318,.25,.28,.028)}
+function playWrong(){playTone(260,0,.13,.025,"triangle");playTone(196,.11,.2,.022,"triangle")}
+function choose(i,btn){if($("next").disabled===false)return;answered++;const acc=[].concat(current.a);let ok=acc.includes(i);if(ok){correct++;playCorrect()}else{playWrong()}[...$("choices").children].forEach((b,j)=>{b.disabled=true;if(acc.includes(j))b.classList.add("correct");else if(j===i)b.classList.add("wrong")});fx(btn,ok);
+ let f=$("feedback");f.className="feedback "+(ok?"good":"bad");f.innerHTML=`<strong>${say(ok)}</strong><br>Đáp án: <b>${acc.map(j=>String.fromCharCode(65+j)+". "+current.opts[j]).join(" / ")}</b><br><span class="muted">${current.why}</span>`;$("next").disabled=false;$("scoreline").textContent=`Đúng: ${correct} / ${answered}`;}
+$("next").onclick=()=>{idx++;renderQ()};$("restart").onclick=start;$("mode").onchange=start;$("topic").onchange=start;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["practice","flash","library","preposition","grammar"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));});
+let flashList=[],fi=0,flipped=false;
+function loadFlash(){let t=$("flashTopic").value;flashList=vocab.filter(v=>t==="all"||v.topic===t);fi=0;flipped=false;showFlash()}
+function showFlash(){if(!flashList.length)return;let v=flashList[fi];$("flashCount").textContent=`${fi+1} / ${flashList.length}`;$("flashWord").textContent=v.w;$("flashMeaning").textContent=v.vi;$("flashSyn").textContent=v.syn;$("flashAnt").textContent=v.ant;$("flashCard").classList.toggle("is-flipped",flipped);$("flashCard").setAttribute("aria-label",flipped?"Mặt sau: nghĩa, đồng nghĩa và trái nghĩa":"Mặt trước: từ vựng tiếng Anh") }
+function flip(){flipped=!flipped;showFlash()}$("flashCard").onclick=flip;$("flashCard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};$("flip").onclick=flip;$("flashTopic").onchange=loadFlash;
+$("prevFlash").onclick=()=>{fi=(fi-1+flashList.length)%flashList.length;flipped=false;showFlash()};$("nextFlash").onclick=()=>{fi=(fi+1)%flashList.length;flipped=false;showFlash()};
+function renderLibrary(){let t=$("libTopic").value,s=$("search").value.toLowerCase();let a=vocab.filter(v=>(t==="all"||v.topic===t)&&(`${v.w} ${v.vi} ${v.syn} ${v.ant}`).toLowerCase().includes(s));$("wordCount").textContent=a.length+" mục";$("wordGrid").innerHTML=a.map(v=>`<article class="word"><strong>${v.w}</strong><div class="meaning">${v.vi}</div><small>Đồng nghĩa: ${v.syn}<br>Trái nghĩa: ${v.ant}</small><div style="margin-top:8px"><span class="pill">${v.topic==="city"?"Future Cities":v.topic==="asean"?"ASEAN":"Climate Change"}</span></div></article>`).join("")||'<p class="muted">Không tìm thấy từ phù hợp.</p>'}
+$("search").oninput=renderLibrary;$("libTopic").onchange=renderLibrary;
+start();loadFlash();renderLibrary();
+mountStudyQuiz("prep",prepQuestions,{});
+mountStudyQuiz("grammar",grammarQuestions,{});
+
+const gram={city:"stative",asean:"gerund",climate:"participle",all:"all"};
+function setUnit(u){
+ document.querySelectorAll(".units button").forEach(b=>{const on=b.dataset.u===u;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ ["topic","flashTopic","libTopic","prepTopic","grammarTopic"].forEach(id=>{$(id).value=id==="grammarTopic"?gram[u]:u;$(id).dispatchEvent(new Event("change"))});
+ $("prepPill").textContent=(u==="all"?30:10)+" câu";$("grammarPill").textContent=(u==="all"?45:15)+" câu";
+}
+document.querySelectorAll(".units button").forEach(b=>b.onclick=()=>setUnit(b.dataset.u));
+setUnit("city");
+</script>
+</body>
+</html>
